@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>知了 — 停在屏幕顶端的桌面 AI 助手</title>
+    <meta
+      name="description"
+      content="知了是常驻桌面的 AI 助手：划词提问、框选屏幕、语音对话，还能自动操作界面。支持 macOS，另提供 Windows 预览版。">
+    <meta name="theme-color" content="#f5eedf">
+    <link rel="canonical" href="https://eccstartup.github.io/zhiliao/">
+    <link rel="icon" type="image/png" href="./assets/pet.png">
+    <link rel="apple-touch-icon" href="./assets/icon-256.png">
+    <link rel="preload" as="image" href="./assets/overlay.png" type="image/png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:site_name" content="知了">
+    <meta property="og:title" content="知了 — 停在屏幕顶端的桌面 AI 助手">
+    <meta
+      property="og:description"
+      content="划词提问、框选屏幕、语音对话，还能自动操作界面。下载知了，让 AI 真正帮你在桌面上把事做完。">
+    <meta property="og:url" content="https://eccstartup.github.io/zhiliao/">
+    <meta property="og:image" content="https://eccstartup.github.io/zhiliao/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="知了 — 停在屏幕顶端的桌面 AI 助手">
+    <meta
+      name="twitter:description"
+      content="划词提问、框选屏幕、语音对话，还能自动操作界面。">
+    <meta name="twitter:image" content="https://eccstartup.github.io/zhiliao/assets/og.png">
+
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./main.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "知了",
+        "alternateName": "Zhiliao",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "macOS 14+, Windows 11",
+        "description": "常驻桌面的 AI 助手，能划词提问、看懂屏幕，并通过鼠标键盘、文件系统与终端执行任务。",
+        "softwareVersion": "0.12.1",
+        "datePublished": "2026-12-23",
+        "license": "https://opensource.org/license/mit",
+        "downloadUrl": "https://github.com/eccstartup/desktop-ai/releases/download/v0.12.1/zhiliao-0.12.1-arm64.dmg",
+        "installUrl": "https://github.com/eccstartup/desktop-ai/releases",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CNY"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "eccstartup",
+          "url": "https://github.com/eccstartup"
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <a class="brand" href="#top" aria-label="知了，回到首页">
+          <img src="./assets/pet.png" width="38" height="38" alt="">
+          <span class="brand-name">知了</span>
+          <span class="brand-note">桌面 AI 助手</span>
+        </a>
+
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#features">能做什么</a>
+          <a href="#gallery">界面</a>
+          <a href="#download">下载</a>
+          <a href="#releases">发行版</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="header-github"
+            href="https://github.com/eccstartup/desktop-ai"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.4 3.6 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.5 4.6 18.5 4.9 18.5 4.9c.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.3v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"
+              />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a class="header-download" href="#download">
+            下载
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v15M6.5 13.5 12 19l5.5-5.5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">常驻桌面的 AI 助手 <span aria-hidden="true">·</span> <span data-stable-version>v0.12.1</span></p>
+            <h1 id="hero-title">
+              <span class="hero-line">停在屏幕顶端，</span>
+              <span class="hero-line hero-line--accent">帮你把事做完。</span>
+            </h1>
+            <p class="hero-lede">
+              知了不只在聊天框里回答。选中文字、框一块屏幕，或者直接开口——它看得懂你在看什么，也能替你点下下一步。
+            </p>
+            <div class="hero-actions">
+              <a class="button button--primary" href="#download">
+                下载知了
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4v15M6.5 13.5 12 19l5.5-5.5" />
+                </svg>
+              </a>
+              <a class="button button--text" href="#features">
+                看看它能做什么
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+            <ul class="hero-meta">
+              <li>macOS 14+</li>
+              <li>Apple Silicon</li>
+              <li>MIT 开源</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" role="group" aria-label="知了界面预览">
+            <div class="hero-key" aria-hidden="true">
+              <kbd>⌥</kbd>
+              <kbd>Space</kbd>
+              <span>选中即问</span>
+            </div>
+            <figure class="hero-selection">
+              <img
+                src="./assets/overlay.png"
+                width="1830"
+                height="1190"
+                fetchpriority="high"
+                decoding="async"
+                alt="知了框选屏幕里的文字，用红点标记想优先了解的内容">
+            </figure>
+            <figure class="hero-reply">
+              <img
+                src="./assets/bubble.png"
+                width="800"
+                height="728"
+                decoding="async"
+                alt="知了的桌面回答气泡，用例子解释什么是边际成本">
+            </figure>
+            <div class="hero-pet">
+              <img src="./assets/pet.png" width="264" height="264" alt="">
+              <div>
+                <span class="hero-pet-name">知了</span>
+                <span class="hero-pet-note">停在你的桌面</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section features" id="features" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">一只助手，五种日常</p>
+            <h2 id="features-title">少切几个窗口，<br>多做完几件事。</h2>
+            <p>从「这是什么」到「帮我做好」，都在同一个桌面里完成。</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature feature--ask">
+              <div class="feature-head">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 9 9 0 0 1-3.6-.8L3 21l1.9-5.4a8.1 8.1 0 0 1-.9-3.6A8.4 8.4 0 0 1 12.5 3h.5A8.4 8.4 0 0 1 21 11.5Z" />
+                    <path d="M8.5 10.5h7M8.5 14h4.5" />
+                  </svg>
+                </span>
+                <span>就地提问</span>
+              </div>
+              <h3>选中就问，不用离开正在用的应用</h3>
+              <p>
+                选中文字按 <kbd>⌥</kbd><kbd>Space</kbd>，框选屏幕按 <kbd>⌥</kbd><kbd>⇧</kbd><kbd>Space</kbd>；Windows 预览版改用 Ctrl / Alt。提取、翻译、转表格，或者直接针对它提问。
+              </p>
+              <div class="ask-demo" aria-hidden="true">
+                <div class="ask-demo-top">
+                  <span class="ask-dot"></span>
+                  <span>已选中一段文字</span>
+                  <span class="ask-keys"><kbd>⌥</kbd><kbd>Space</kbd></span>
+                </div>
+                <p class="ask-demo-text">把这一页的重点，整理成三句话。</p>
+                <div class="ask-demo-answer">
+                  <img src="./assets/pet.png" width="30" height="30" alt="">
+                  <p>这一页在讲：推理成本为什么降了下来……</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="feature feature--act">
+              <div class="feature-head">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m8 8 10.5 4.2-4.6 1.8-1.8 4.6L8 8Z" />
+                    <path d="M4.5 4.5 6.3 6.3M12 3v2M3 12h2M4.5 19.5l1.8-1.8" />
+                  </svg>
+                </span>
+                <span>自动执行</span>
+              </div>
+              <h3>说一句目标，它来动手</h3>
+              <p>
+                看屏幕、点按钮、填表单、整理文件、跑命令，每次动作后再复核结果。你可以引导、暂停，也可以随时叫停。
+              </p>
+              <ol class="agent-flow">
+                <li><span>01</span>看屏幕</li>
+                <li><span>02</span>做规划</li>
+                <li><span>03</span>调工具</li>
+                <li><span>04</span>再复核</li>
+              </ol>
+              <p class="feature-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3 5 6v5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6l-7-3Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                写入前有备份，高风险操作需确认
+              </p>
+            </article>
+
+            <article class="feature feature--voice">
+              <div class="feature-head">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4" />
+                  </svg>
+                </span>
+                <span>语音与 Skydive</span>
+              </div>
+              <h3>边看、边做、边说</h3>
+              <p>
+                点一下肚子进入 Skydive。开口说目标，它一边看屏幕、一边执行、一边告诉你进展；中途再开口，就是给当前任务的新引导。
+              </p>
+              <div class="voice-demo" aria-hidden="true">
+                <span class="voice-mode"><span class="voice-live"></span>Skydive</span>
+                <div class="voice-wave">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+              </div>
+            </article>
+
+            <article class="feature feature--team">
+              <div class="feature-head">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9.5" cy="8" r="3.2" />
+                    <path d="M3.5 20v-1.3a3.5 3.5 0 0 1 3.5-3.5h5a3.5 3.5 0 0 1 3.5 3.5V20" />
+                    <path d="M17 5.2a3.2 3.2 0 0 1 0 5.8M18 16.2a3.5 3.5 0 0 1 2.5 3.4V20" />
+                  </svg>
+                </span>
+                <span>多智能体</span>
+              </div>
+              <h3>一桌子的 AI 同事</h3>
+              <p>
+                知了和 15 只小猫各有自己的名字、工作区、工具与记忆，权限也彼此独立。叫得出名字，就能让它们互相协作。
+              </p>
+              <div class="team-demo" aria-hidden="true">
+                <div class="avatar-stack">
+                  <img src="./assets/pet.png" width="160" height="160" alt="">
+                  <img src="./assets/avatar-xiaomei.png" width="160" height="160" alt="">
+                  <img src="./assets/avatar-xiaogong.png" width="160" height="160" alt="">
+                  <img src="./assets/avatar-xiaomi.png" width="160" height="160" alt="">
+                  <span class="avatar-more">+12</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="feature feature--watch">
+              <div class="feature-head">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                    <path d="M10 21h4" />
+                  </svg>
+                </span>
+                <span>主动关注</span>
+              </div>
+              <h3>不用一直盯着</h3>
+              <p>
+                按时间、应用、文件或网页触发关注任务；提醒集中收进收件箱，可以反馈、稍后处理，也能直接交给它去做。
+              </p>
+              <div class="inbox-demo" aria-hidden="true">
+                <div class="inbox-item"><span class="inbox-dot inbox-dot--orange"></span><span>网页有更新</span><span class="inbox-time">刚刚</span></div>
+                <div class="inbox-item"><span class="inbox-dot inbox-dot--mint"></span><span>待办到期提醒</span><span class="inbox-time">09:30</span></div>
+                <div class="inbox-item"><span class="inbox-dot inbox-dot--ink"></span><span>文件发生了变化</span><span class="inbox-time">昨天</span></div>
+              </div>
+            </article>
+          </div>
+
+          <p class="feature-more">
+            <span>还有长期记忆、资料库、Skills、MCP 与联网搜索。</span>
+            <a href="https://github.com/eccstartup/desktop-ai#它能做什么" target="_blank" rel="noopener noreferrer">
+              查看完整能力
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">界面一瞥</p>
+            <h2 id="gallery-title">安静地待在桌面，<br>需要时就在手边。</h2>
+            <p>一个回答气泡，一块完整面板，还有住在桌面上的小猫。按需出现，不抢你的焦点。</p>
+          </div>
+
+          <div class="shots">
+            <figure class="shot-card">
+              <button
+                class="shot-open"
+                type="button"
+                aria-label="放大查看：对话面板"
+                data-lightbox
+                data-full="./assets/panel.png"
+                data-title="对话面板"
+                data-caption="连续追问，过程与结果都在手边。"
+              >
+                <img src="./assets/panel.png" width="920" height="1380" loading="lazy" decoding="async" alt="知了完整对话面板，正在解释边际成本">
+                <span class="shot-zoom" aria-hidden="true">
+                  放大
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
+                  </svg>
+                </span>
+              </button>
+              <figcaption>
+                <strong>对话面板</strong>
+                <span>连续追问，过程与结果都在手边。</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button
+                class="shot-open"
+                type="button"
+                aria-label="放大查看：桌面智能体"
+                data-lightbox
+                data-full="./assets/avatars.png"
+                data-title="桌面智能体"
+                data-caption="知了和 15 只小猫，各有各的名字、工作区和擅长。"
+              >
+                <img src="./assets/avatars.png" width="1120" height="1210" loading="lazy" decoding="async" alt="知了与 15 只不同品种的小猫形象，每只都有各自擅长的方向">
+                <span class="shot-zoom" aria-hidden="true">
+                  放大
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
+                  </svg>
+                </span>
+              </button>
+              <figcaption>
+                <strong>桌面智能体</strong>
+                <span>知了和 15 只小猫，各有各的名字、工作区和擅长。</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button
+                class="shot-open"
+                type="button"
+                aria-label="放大查看：设置"
+                data-lightbox
+                data-full="./assets/settings.png"
+                data-title="设置"
+                data-caption="模型、语音、权限与数据，都按你的习惯来。"
+              >
+                <img src="./assets/settings.png" width="1320" height="1560" loading="lazy" decoding="async" alt="知了设置页中的模型与语音选项">
+                <span class="shot-zoom" aria-hidden="true">
+                  放大
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
+                  </svg>
+                </span>
+              </button>
+              <figcaption>
+                <strong>设置</strong>
+                <span>模型、语音、权限与数据，都按你的习惯来。</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="download-section" id="download" aria-labelledby="download-title">
+        <div class="container">
+          <div class="download-intro">
+            <div>
+              <p class="eyebrow">下载知了</p>
+              <h2 id="download-title">把它放到桌面上，<br>然后继续你的事。</h2>
+            </div>
+            <div class="download-lead">
+              <p>当前稳定版 <strong data-stable-version>v0.12.1</strong>，支持 macOS；Windows 预览版同步提供。选一个平台开始。</p>
+              <div class="quick-steps">
+                <span><b>1</b>下载安装</span>
+                <i aria-hidden="true">→</i>
+                <span><b>2</b>填入 API Key</span>
+                <i aria-hidden="true">→</i>
+                <span><b>3</b>授权并重启</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="download-grid">
+            <article class="download-card download-card--mac">
+              <div class="download-card-head">
+                <span class="os-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.15 6.9c-.95 0-2.42-1.08-3.96-1.04-2.04.03-3.91 1.18-4.96 3.01C1.11 12.55 2.69 18 4.75 20.96c1.01 1.45 2.21 3.09 3.79 3.04 1.52-.07 2.09-.99 3.94-.99 1.83 0 2.35.99 3.96.95 1.64-.03 2.68-1.48 3.68-2.95 1.15-1.69 1.64-3.33 1.66-3.42-.04-.01-3.18-1.22-3.22-4.86-.03-3.04 2.48-4.49 2.6-4.56-1.43-2.09-3.62-2.32-4.39-2.38-2-.16-3.68 1.09-4.62 1.09ZM15.53 3.83c.84-1.01 1.4-2.43 1.25-3.83-1.21.05-2.66.81-3.53 1.82-.78.9-1.45 2.34-1.27 3.71 1.34.1 2.72-.69 3.55-1.7Z" />
+                  </svg>
+                </span>
+                <div class="download-card-title">
+                  <span class="badge badge--stable">稳定版</span>
+                  <h3>macOS</h3>
+                </div>
+                <span class="version-pill" data-stable-version>v0.12.1</span>
+              </div>
+              <p class="download-desc">常驻屏幕顶端的桌面 AI 助手。划词、框选、自动执行与多智能体协作，都在这里。</p>
+              <ul class="download-specs">
+                <li>macOS 14+</li>
+                <li>Apple Silicon (arm64)</li>
+                <li data-stable-size>约 122 MB</li>
+              </ul>
+              <a
+                class="download-button"
+                data-stable-download
+                href="https://github.com/eccstartup/desktop-ai/releases/download/v0.12.1/zhiliao-0.12.1-arm64.dmg"
+              >
+                下载 .dmg
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4v15M6.5 13.5 12 19l5.5-5.5" />
+                </svg>
+              </a>
+              <p class="download-note">未做 Apple 公证。首次打开若被拦截，请右键「知了」→「打开」，再点一次「打开」。</p>
+              <div class="download-links">
+                <a data-stable-notes href="https://github.com/eccstartup/desktop-ai/releases/tag/v0.12.1" target="_blank" rel="noopener noreferrer">本版说明</a>
+                <a href="https://github.com/eccstartup/desktop-ai#下载安装" target="_blank" rel="noopener noreferrer">安装说明</a>
+                <a href="https://github.com/eccstartup/desktop-ai/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+              </div>
+            </article>
+
+            <article class="download-card download-card--windows">
+              <div class="download-card-head">
+                <span class="os-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 5.5 10.4 4.4v7.1H3V5.5Zm8.5-1.3L21 2.7v8.8h-9.5V4.2ZM3 12.5h7.4v7.1L3 18.5v-6Zm8.5 0H21v8.8l-9.5-1.5v-7.3Z" />
+                  </svg>
+                </span>
+                <div class="download-card-title">
+                  <span class="badge badge--preview" data-windows-badge>Windows 预览版</span>
+                  <h3>Windows</h3>
+                </div>
+                <span class="version-pill" data-windows-version>v0.12.0</span>
+              </div>
+              <p class="download-desc">同步桌面宠物、自动执行、Skydive 与多智能体功能。当前为预览版，欢迎尝鲜和反馈。</p>
+              <ul class="download-specs">
+                <li>Windows 11 x64</li>
+                <li>NSIS 安装包</li>
+                <li data-windows-size>约 120 MB</li>
+              </ul>
+              <a
+                class="download-button"
+                data-windows-download
+                href="https://github.com/eccstartup/desktop-ai/releases/download/v0.12.0-windows.1/zhiliao-0.12.0-win-x64.exe"
+              >
+                下载 .exe
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4v15M6.5 13.5 12 19l5.5-5.5" />
+                </svg>
+              </a>
+              <p class="download-note">未做代码签名。SmartScreen 提示时，点「更多信息」→「仍要运行」。</p>
+              <div class="download-links">
+                <a data-windows-notes href="https://github.com/eccstartup/desktop-ai/releases/tag/v0.12.0-windows.1" target="_blank" rel="noopener noreferrer">预览版说明</a>
+                <a
+                  data-windows-sha256
+                  href="https://github.com/eccstartup/desktop-ai/releases/download/v0.12.0-windows.1/zhiliao-0.12.0-win-x64.exe.sha256"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >SHA-256</a>
+                <a href="https://github.com/eccstartup/desktop-ai/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="release-block" id="releases">
+            <div class="release-header">
+              <div>
+                <p class="eyebrow">发行版</p>
+                <h3>最近发行</h3>
+              </div>
+              <a href="https://github.com/eccstartup/desktop-ai/releases" target="_blank" rel="noopener noreferrer">全部发行版与更新说明 <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <div class="release-list" data-release-list>
+              <a class="release-row" href="https://github.com/eccstartup/desktop-ai/releases/tag/v0.12.1" target="_blank" rel="noopener noreferrer">
+                <span class="release-tag release-tag--stable">稳定版</span>
+                <span class="release-version">v0.12.1</span>
+                <span class="release-title">十五只小猫，各就各位</span>
+                <span class="release-platform">macOS</span>
+                <time datetime="2026-12-23">2026.12.23</time>
+                <span class="release-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="release-row" href="https://github.com/eccstartup/desktop-ai/releases/tag/v0.12.0-windows.1" target="_blank" rel="noopener noreferrer">
+                <span class="release-tag release-tag--preview">预览版</span>
+                <span class="release-version">v0.12.0-windows.1</span>
+                <span class="release-title">Windows 预览版（Zhiliao）</span>
+                <span class="release-platform">Windows</span>
+                <time datetime="2026-12-23">2026.12.23</time>
+                <span class="release-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="release-row" href="https://github.com/eccstartup/desktop-ai/releases/tag/v0.12.0" target="_blank" rel="noopener noreferrer">
+                <span class="release-tag release-tag--stable">稳定版</span>
+                <span class="release-version">v0.12.0</span>
+                <span class="release-title">边做边说，屏幕作答</span>
+                <span class="release-platform">macOS</span>
+                <time datetime="2026-12-23">2026.12.23</time>
+                <span class="release-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="download-footnote">
+            <p>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5M12 8h.01" />
+              </svg>
+              知了采用 MIT 开源许可；模型 API 需自行配置，调用费用由服务商收取。应用配置、历史、记忆与资料保存在本机。
+            </p>
+            <a href="https://github.com/eccstartup/desktop-ai/blob/main/docs/usage.zh-CN.md" target="_blank" rel="noopener noreferrer">使用文档 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div>
+            <a class="brand footer-brand" href="#top" aria-label="知了，回到顶部">
+              <img src="./assets/pet.png" width="38" height="38" alt="">
+              <span class="brand-name">知了</span>
+            </a>
+            <p class="footer-desc">一只停在屏幕顶端的桌面 AI 助手。</p>
+          </div>
+          <nav class="footer-nav" aria-label="页脚导航">
+            <a href="https://github.com/eccstartup/desktop-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/eccstartup/desktop-ai/releases" target="_blank" rel="noopener noreferrer">发行版</a>
+            <a href="https://github.com/eccstartup/desktop-ai/blob/main/docs/usage.zh-CN.md" target="_blank" rel="noopener noreferrer">使用文档</a>
+            <a href="https://github.com/eccstartup/desktop-ai/issues" target="_blank" rel="noopener noreferrer">反馈</a>
+            <a href="https://github.com/eccstartup/zhiliao" target="_blank" rel="noopener noreferrer">站点源码</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 eccstartup · MIT License</span>
+          <span>知了 · 桌面 AI 助手</span>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+      <div class="lightbox-panel">
+        <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+        <img id="lightbox-image" src="./assets/panel.png" alt="">
+        <div class="lightbox-caption">
+          <strong id="lightbox-title"></strong>
+          <span id="lightbox-caption"></span>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
