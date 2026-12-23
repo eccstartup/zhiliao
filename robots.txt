@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eccstartup.github.io/zhiliao/sitemap.xml
+Sitemap: https://luyi.science/zhiliao/sitemap.xml

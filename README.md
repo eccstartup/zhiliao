@@ -2,7 +2,7 @@
 
 知了的软件介绍与下载页面，使用纯静态 HTML、CSS 和 JavaScript，无构建依赖。
 
-- 线上地址：<https://eccstartup.github.io/zhiliao/>
+- 线上地址：<https://luyi.science/zhiliao/>（`https://eccstartup.github.io/zhiliao/` 会跳转到这里）
 - 应用仓库：<https://github.com/eccstartup/desktop-ai>
 - 发布方式：GitHub Pages，从 `main` 分支根目录部署
 
@@ -30,4 +30,6 @@ npm test
 
 ## 部署
 
-推送到 `main` 后，GitHub Pages 会自动从仓库根目录发布。不要添加 `CNAME`，否则仓库页会改用自定义域名而不是 `/zhiliao` 路径。
+推送到 `main` 后，GitHub Pages 会自动从仓库根目录发布。仓库不要添加 `CNAME` 文件；`/zhiliao` 路径由仓库名决定，自定义域名沿用账号主站的设置。
+
+账号的主站 `eccstartup/eccstartup.github.io` 已绑定自定义域名 `luyi.science`，GitHub Pages 会将所有项目页一并放到该域名下，因此这个站点的实际规范地址是 `https://luyi.science/zhiliao/`。这是 GitHub Pages 的账号级行为，页面里的 canonical、分享图和站点地图都以这个地址为准。
