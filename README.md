@@ -23,7 +23,7 @@ npm test
 
 ## 内容维护
 
-- 页面初始 HTML 中写有当前稳定版 `v0.12.1` 与 Windows 预览版下载，作为 GitHub API 不可用时的兜底。
+- 页面初始 HTML 中写有当前稳定版 `v0.13.0` 与 Windows 预览版 `v0.12.1-windows.1` 下载，作为 GitHub API 不可用时的兜底。
 - 浏览器加载后会读取 `eccstartup/desktop-ai` 的 GitHub Releases，自动刷新 macOS 稳定版卡片、Windows 预览版卡片与“最近发行”列表。稳定版按带 `.dmg` 资源的最新正式版识别，Windows 版按带 `win-x64.exe` 资源的最新预览版识别。
 - 更新截图时替换 `assets/` 下同名文件；分享封面为 `assets/og.png`（1200 × 630）。
 - 页面中的界面截图与产品介绍来自应用仓库的文档与构建产物，应用采用 MIT 许可证。
